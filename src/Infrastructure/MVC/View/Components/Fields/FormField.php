@@ -8,6 +8,9 @@ class FormField extends Field
     protected bool $renderLabel;
     protected ?string $onChange;
     protected ?string $width;
+    /** @var string[]|null */
+    protected ?array $accept = null;
+    protected ?int $maxFileSize = null;
 
     public function __construct(string $field, string $label, string $type, bool $required = true, bool $disabled = false, mixed $value = null)
     {
@@ -35,6 +38,22 @@ class FormField extends Field
         $this->width = $width;
     }
 
+    /**
+     * Extensões que um campo TYPE_FILE oferece para escolher, sem ponto (ex.: ['pdf', 'png']). Sem isso, só imagens.
+     * É uma ajuda na tela: quem recebe o arquivo continua validando.
+     * @param string[] $extensoes
+     */
+    public function setAccept(array $extensoes): void
+    {
+        $this->accept = array_values(array_map(fn (string $extensao) => '.' . ltrim(strtolower($extensao), '.'), $extensoes));
+    }
+
+    /** Tamanho máximo, em bytes, de um campo TYPE_FILE: um arquivo maior é recusado já na escolha. */
+    public function setMaxFileSize(int $bytes): void
+    {
+        $this->maxFileSize = $bytes;
+    }
+
     public function toArray(): array
     {
         return [
@@ -51,7 +70,9 @@ class FormField extends Field
                 'maxLength' => $this->maxLength,
                 'decimalsLength' => $this->decimalsLength,
                 'onChange' => $this->onChange,
-                'width' => $this->width
+                'width' => $this->width,
+                'accept' => $this->accept,
+                'maxFileSize' => $this->maxFileSize
             ]
         ];
     }
