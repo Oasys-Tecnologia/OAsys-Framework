@@ -191,6 +191,8 @@ class Base implements ILayout
         <script src="$sBase/js/Components/VendaPanelComponent.js"></script>
         <script src="$sBase/js/Components/BiPainelComponent.js"></script>
         <script src="$sBase/js/Components/PmpPanelComponent.js"></script>
+        <script src="$sBase/js/Components/BlocosPanelComponent.js"></script>
+        <script src="$sBase/js/Components/RelatorioPreviewComponent.js"></script>
         <script src="$sBase/js/app.js"></script>
         <script src="$sBase/js/portal-atualizacoes-boot.js"></script>
         <script src="$sBase/js/avisos-sino.js"></script>
