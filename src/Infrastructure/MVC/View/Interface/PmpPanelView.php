@@ -6,6 +6,14 @@ use Framework\Infrastructure\MVC\View\Components\PmpPanel\PmpPanel;
 
 abstract class PmpPanelView extends View
 {
+    private bool $fullscreen = false;
+
+    /** A tela que estende escolhe se a janela abre em tela cheia. */
+    protected function setFullscreen(bool $fullscreen): void
+    {
+        $this->fullscreen = $fullscreen;
+    }
+
     protected function instanciaViewComponent(): void
     {
         $this->setViewComponent(new PmpPanel());
@@ -23,6 +31,7 @@ abstract class PmpPanelView extends View
                 'title' => $this->getTitulo(),
                 'route' => $this->getRota(),
                 'width' => '1480px',
+                'fullscreen' => $this->fullscreen,
             ],
         ];
 
