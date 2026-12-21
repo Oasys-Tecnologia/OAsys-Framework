@@ -182,7 +182,7 @@ class Menu implements ILayout
     public function renderModulos()
     {
         foreach ($this->aModulos as $i => $oModulo) {
-            if ($oModulo->isDisponivel(Main::getUsuarioId()) && $this->auth->podeAcessarModulo(Main::getUsuarioId(), $oModulo)) {
+            if ($oModulo->isDisponivel(Main::isUsuarioAdmin()) && $this->auth->podeAcessarModulo(Main::getUsuarioId(), $oModulo)) {
                 ?>
                 <li class="menu-item <?= $i ?>">
                     <? if($oModulo->getIcone()): ?>

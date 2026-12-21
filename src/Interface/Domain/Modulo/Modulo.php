@@ -86,9 +86,9 @@ class Modulo extends Model
         return $this->pacote;
     }
 
-    public function isDisponivel($usuario): bool
+    public function isDisponivel(bool $usuarioAdmin): bool
     {
-        if ($this->getPacote() == 'Sistema' && $usuario != 1) {
+        if ($this->getPacote() == 'Sistema' && !$usuarioAdmin) {
             return false;
         }
 

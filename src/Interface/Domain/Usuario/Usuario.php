@@ -9,6 +9,9 @@ use Framework\Infrastructure\MVC\Model\StatusModel;
  */
 class Usuario extends StatusModel
 {
+    /** Usuário da equipe da Oasys, criado em cada ambiente pelo Oasys Central: o único admin do sistema. */
+    public const EMAIL_ADMIN = 'admin@oasystecnologia.com';
+
     protected ?int $id;
     protected ?string $nome;
     protected ?string $senha;
@@ -73,6 +76,11 @@ class Usuario extends StatusModel
     public function getEmail(): ?string
     {
         return $this->email;
+    }
+
+    public function isAdmin(): bool
+    {
+        return strtolower(trim($this->email ?? '')) === self::EMAIL_ADMIN;
     }
 
     public function setEmail(?string $email): void

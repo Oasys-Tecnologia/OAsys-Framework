@@ -12,9 +12,11 @@ use Framework\Interface\Domain\Log\ErrorLog;
 use Framework\Interface\Domain\Log\RouteLog;
 use Framework\Interface\Domain\Router\Order;
 use Framework\Interface\Domain\Router\Rota;
+use Framework\Interface\Domain\Usuario\Usuario;
 use Framework\Interface\Infrastructure\Persistence\Core\RotaRepository;
 use Framework\Interface\Infrastructure\Persistence\Sistema\Log\ErrorLogRepository;
 use Framework\Interface\Infrastructure\Persistence\Sistema\Log\RouteLogRepository;
+use Framework\Interface\Infrastructure\Persistence\Sistema\Usuario\UsuarioRepository;
 
 /**
  * Classe principal.
@@ -34,6 +36,7 @@ class Main
     private static ?Rota $rota = null;
     private static Order $order;
     private static ?int $usuarioId;
+    private static ?bool $usuarioAdmin = null;
     private static ?string $tenant;
 
     public function __construct($route, RotaRepository $oRotaMapper, $path_info = null)
@@ -67,6 +70,24 @@ class Main
     protected function setUsuarioId($usuarioId)
     {
         self::$usuarioId = $usuarioId;
+        self::$usuarioAdmin = null;
+    }
+
+    /** Se o usuário logado é o admin da Oasys (Usuario::EMAIL_ADMIN). */
+    public static function isUsuarioAdmin(): bool
+    {
+        $usuarioId = self::$usuarioId ?? null;
+        if (!$usuarioId) {
+            return false;
+        }
+
+        if (self::$usuarioAdmin === null) {
+            /** @var Usuario|null $usuario */
+            $usuario = (new UsuarioRepository(self::getConnection()))->findBy('id', $usuarioId);
+            self::$usuarioAdmin = (bool) $usuario?->isAdmin();
+        }
+
+        return self::$usuarioAdmin;
     }
 
     public static function getUsuarioId()
@@ -185,12 +206,22 @@ class Main
             $this->registrarRouteLog();
             $this->registrarErrorLog($t);
 
-            if (self::isAmbienteDesenvolvimento() || self::getUsuarioId() == 1) {
+            if (self::isAmbienteDesenvolvimento() || self::isUsuarioAdminSemFalhar()) {
                 $this->setExceptionReturn('Erro:' . $t->getMessage() . ' Arquivo: '  . $t->getFile() . 'Linha: ' . $t->getLine());
                 return;
             }
 
             $this->setExceptionReturn('Houve um erro ao executar a ação, tente novamente mais tarde, ou contate o suporte.');
+        }
+    }
+
+    /** No tratamento de erro a própria consulta ao banco pode falhar (ex.: conexão caiu): aí não mostra o detalhe. */
+    private static function isUsuarioAdminSemFalhar(): bool
+    {
+        try {
+            return self::isUsuarioAdmin();
+        } catch (\Throwable) {
+            return false;
         }
     }
 
