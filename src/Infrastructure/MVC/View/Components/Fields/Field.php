@@ -27,6 +27,8 @@ abstract class Field extends FormComponent
     const TYPE_COLOR    = 'color';
     const TYPE_RICHEXT    = 'richext';
     const TYPE_HINT       = 'hint';
+    const TYPE_MULTIPLA   = 'multipla';
+    const TYPE_UFS        = 'ufs';
 
     protected string $name;
     protected string $label;

@@ -167,6 +167,7 @@ class Base implements ILayout
         <script src="$sBase/js/Components/FormFieldComponent.js"></script>
         <script src="$sBase/js/Components/GridFieldComponent.js"></script>
         <script src="$sBase/js/Components/SuggestFieldComponent.js"></script>
+        <script src="$sBase/js/Components/MultiSuggestFieldComponent.js"></script>
         <script src="$sBase/js/Components/WindowComponent.js"></script>
         <script src="$sBase/js/Components/FormComponent.js"></script>
         <script src="$sBase/js/Components/GridComponent.js"></script>
